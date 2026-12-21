@@ -10,16 +10,22 @@ Complete reference for every feature in the Viper security testing platform. Cov
 2. [Desktop App Overview](#desktop-app-overview)
 3. [Dashboard](#1-dashboard)
 4. [Proxy](#2-proxy)
-5. [Workbench](#3-workbench)
+5. [Workbench & Attack Planner](#3-workbench)
 6. [Target](#4-target)
-7. [Scanner](#5-scanner)
-8. [Protocols](#6-protocols)
-9. [Automation](#7-automation)
-10. [Reports](#8-reports)
+7. [Scanner, SAST & Finding Triage](#5-scanner)
+8. [Protocols & DOM Invader](#6-protocols)
+9. [Automation, AI Agent & Platform Ops](#7-automation)
+10. [Reports & Report Generator](#8-reports)
 11. [Settings](#9-settings)
-12. [CLI Reference](#cli-reference)
-13. [Keyboard Shortcuts](#keyboard-shortcuts)
-14. [Workflows & Recipes](#workflows--recipes)
+12. [Domains & Web3 Protocol Security Suite](#10-domains--web3-protocol-security-suite)
+13. [Attack Planner & Command Execution Engine](#11-attack-planner--command-execution-engine)
+14. [Offensive Exploitation Modules (Tier 1–3)](#12-offensive-exploitation-modules-tier-13)
+15. [Whitebox Security Review (SAST, Audit Workflow, Triage, Coverage & Reports)](#13-whitebox-security-review-sast-audit-workflow-triage-coverage--reports)
+16. [Autonomous 49-Tool AI Agent, Platform Ops & MCP Server (`viper mcp`)](#14-autonomous-49-tool-ai-agent-platform-ops--mcp-server-viper-mcp)
+17. [Viper DOM Invader Browser Extension](#15-viper-dom-invader-browser-extension)
+18. [CLI Reference](#cli-reference)
+19. [Keyboard Shortcuts](#keyboard-shortcuts)
+20. [Workflows & Recipes](#workflows--recipes)
 
 ---
 
@@ -37,7 +43,7 @@ sudo apt install ./viper_0.2.0_amd64.deb
 Launch the desktop app or CLI:
 ```bash
 viper-app        # Desktop GUI (or launch from Applications menu)
-viper --help     # CLI interface
+viper --help     # CLI interface (21 commands)
 viper mcp        # 34-tool JSON-RPC 2.0 MCP server (stdio)
 ```
 
@@ -80,28 +86,28 @@ viper ca --out ./viper-ca.pem
 
 ## Desktop App Overview
 
-The Viper GUI is organized into **9 workspaces**, each accessible from the left sidebar or via `Ctrl+1` through `Ctrl+9`.
+The Viper GUI is organized into **10 workspaces** and **91 tool tabs**, accessible from the left workspace rail, `Ctrl+1` through `Ctrl+9`, or the Command Palette (`Ctrl+K`).
 
 ### Top Bar
 
 | Element | Description |
 |---------|-------------|
 | **Start / Stop** | Toggle the proxy on/off. Shows the listen address and a green pulse dot when active. |
-| **Intercept ON / OFF** | Toggle request interception. Badge shows the number of held requests. |
-| **Scope** | Indicator showing whether scope filtering is active. |
-| **Search** | Opens the Command Palette (`Ctrl+K`). |
-| **Browser** | Launch Viper's built-in browser with proxy pre-configured. |
+| **Intercept ON / OFF** | Toggle request interception. Live badge shows the number of held requests in the clickable Intercept Queue. |
+| **Scope Popover** | Click to view, add, or toggle include/exclude scope rules live without leaving your current workspace. |
+| **Global Search** | Search across captured HTTP traffic, findings, and assets (`Ctrl+Shift+F`). |
+| **Command Palette** | Fuzzy search across all workspaces, tabs, and quick actions (`Ctrl+K`). |
+| **Browser** | Launch Viper's pre-configured Chromium browser with proxy & CA settings wired automatically. |
 
 ### Status Bar
 
-Displays: project name, proxy status (green/red dot + address), jobs count (click to open the Jobs Drawer), captured flow count, theme toggle (dark/light), and version.
+Displays: clickable **Project Switcher** modal (create/open/switch `.viper` projects), proxy status (green/red dot + address), live Jobs Drawer counter, captured flow count, dev-preview countdown badge (when enabled), theme toggle (dark/light), and version.
 
-### Command Palette
+### Command Palette & Global Search
 
-Press `Ctrl+K` (or `Cmd+K` on macOS) to open the fuzzy search overlay. It searches across:
-- **9 workspaces** (Dashboard, Proxy, Workbench, Target, Scanner, Protocols, Automation, Reports, Settings)
-- **15+ tool tabs** within workspaces
-- **5 quick actions**: Start/Stop Proxy, Toggle Intercept, Open Browser, Toggle Theme
+- Press **`Ctrl+K`** (or `Cmd+K` on macOS) for fuzzy search across all **10 workspaces** (Dashboard, Proxy, Target, Scanner, Workbench, Protocols, Domains, Automation, Reports, Settings), **91 tool tabs**, and quick actions.
+- Press **`Ctrl+Shift+F`** for **Global Search** across all captured requests/responses, findings, and multi-domain assets.
+- In **Proxy > History**, right-click any row to set **color highlights** or attach **inline notes**.
 
 Navigate with arrow keys, press Enter to select, Esc to close. Each result shows a kind badge (Workspace, Tab, or Action).
 
@@ -998,6 +1004,171 @@ Same as Target > Scope: Include and Exclude patterns with Apply button.
 
 ---
 
+## 10. Domains & Web3 Protocol Security Suite
+
+The **Domains** workspace unifies security testing beyond classic web apps across **8 tabs**:
+
+### Assets (`Domains > Assets`)
+- Unified cross-domain asset inventory across Web, API, Mobile, Binary/Firmware, Servers/Infra, Databases, and Web3/Smart Contracts.
+- Track asset counts, filter findings by domain, and trigger **Cross-Domain AI Deep-Dive** handoffs directly into AI Brain / AI Agent.
+
+### API Audit (`Domains > API Audit`)
+- **OWASP API Top 10 Auditor:** Import OpenAPI/Swagger specifications for static schema analysis (BOLA/BFLA, mass assignment, auth gaps, rate limiting) and run live endpoint probes.
+
+### Mobile Security (`Domains > Mobile`)
+- **APK/IPA Static Analysis:** Pure-Rust Binary AXML manifest decoder (no `apktool` required), debuggable/backup flags, debug & weak SHA-1 certificate detection, certificate pinning checks, insecure WebView & deeplink/intent-filter analysis, weak cryptography, clipboard exposure, and license URL filtering.
+- **Deep Code & Bundle Inspection:** DEX class & string extraction, Smali analysis, React Native/Cordova JS bundle auditing, and native `.so` library inspection.
+- **Live Instrumentation (ADB / Frida):** Built-in ADB environment checker and ready-to-use Frida hook scripts (SSL pinning bypass, iOS Keychain dumper, clipboard monitor, WebView bridge tracer, iOS URL scheme tracer).
+
+### Servers & Infra (`Domains > Servers & Infra`)
+- High-speed TCP port scanning, service banner grabbing, TLS/protocol hygiene checks, and exposure inventory.
+
+### Databases (`Domains > Databases`)
+- Wire-protocol security auditing for PostgreSQL, MySQL/MariaDB, MongoDB, Redis, MSSQL, and SQLite (unauthenticated access, weak TLS, default creds, dangerous configurations).
+
+### Software & Binary (`Domains > Software & Binary`)
+- Lightweight format detection for **ELF, PE, and Mach-O** binaries.
+- Hardening audit: NX/DEP, PIE/ASLR, RELRO, Stack Canaries, `FORTIFY_SOURCE`, RPATH/RUNPATH injection, debug symbols & PDB path disclosure, dangerous/privesc imports, disassembly, ROP gadget discovery, dependency auditing, embedded secret patterns (GitHub/GitLab PATs, DB URIs), and firmware signatures (**U-Boot, OpenWrt, BusyBox, SquashFS**).
+
+### Web3 & DLT (`Domains > Web3 & DLT`)
+- **Multi-Chain Smart Contract Auditing:** Static vulnerability detectors for **Solidity, Solana/Anchor, and Move** (including SWC-113 external call in loop / gas DoS, reentrancy, access control, integer/oracle bugs).
+- **DeFi & Token Risk Analysis:** Flash-loan callback detection, rug-pull pattern scanner (unlimited mint, blacklist/honeypot traps, unbounded fees), ERC-20/721/1155 token compliance checks, 20+ EVM selector decoding, calldata decoder, and live JSON-RPC node auditing.
+
+### Enterprise Web3 Protocol Security Suite (`Domains > Protocol Security`)
+A **6-pillar protocol auditing suite** plus live formal verification and defensive resilience:
+1. **Discovery & Dependency Graph:** Block explorer source fetching, EIP-1967 proxy resolution, multisig/oracle/bridge relationship mapping.
+2. **Static Analysis Orchestrator:** Orchestrates Slither, Aderyn, Mythril, Anchor/Move analyzers, plus custom detector generation.
+3. **Dynamic Fuzzing & Fork Simulation:** Generates Foundry, Echidna, Titanoboa fuzz harnesses and Anvil mainnet-fork simulation plans.
+4. **Live Formal Verification Runner:** Generates specs and executes **Halmos**, **Certora CVL**, and **Kontrol** directly from the UI or MCP.
+5. **Runtime Monitoring:** Tracks on-chain proxy upgrades, oracle staleness, TVL z-score anomalies, risky token approvals, and off-chain KMS/CI signals.
+6. **Risk Scoring & Module H Defensive Resilience:** Weighted protocol risk & blast-radius scoring, oracle cascade & governance stress-testing, bridge audits, economic invariant checks, STRIDE threat modeling, **Auto Mode (Local Sandbox)** toggle, and one-click **Full Auto Sweep**.
+
+---
+
+## 11. Attack Planner & Command Execution Engine
+
+Located at **`Workbench > Attack Planner`**, this module turns Viper's planning modules into an interactive, safety-guarded execution workflow:
+
+### Attack Catalog Mode
+- Browse **6 categories / 42 ready-to-run modules**:
+  - **Active Directory (8):** LDAP Enumeration, Kerberoast, AS-REP Roast, Pass-the-Hash, Golden Ticket, DCSync, Attack Paths, Full AD Audit
+  - **Network Attacks (8):** ARP Spoofing, DNS Poisoning, LLMNR/NBT-NS Poisoning, SMB Relay, MITM Techniques, WiFi Attacks, VLAN Hopping, Full Network Audit
+  - **Cloud Security (8):** AWS S3 Checks, AWS IAM Checks, AWS Metadata Exploits, GCP Checks, Azure Checks, Kubernetes Checks, Container Escape, Full Cloud Audit
+  - **Post-Exploitation (7):** Linux PrivEsc, Windows PrivEsc, Lateral Movement, Persistence, Credential Harvesting, Data Exfiltration, Full Post-Exploit Plan
+  - **Social Engineering (6):** Phishing Templates, Credential Harvester, Spear Phishing Recon, Vishing Scripts, Email Spoofing Check, SE Campaign Plan
+  - **Evasion & Obfuscation (5):** AMSI Bypass, EDR Evasion, WAF Bypass, LOLBins, Full Evasion Plan
+- Fill required parameters → click **Generate Plan** → inspect extracted steps → click **Check Tools** to verify which local binaries (`which` + version) are installed → check/uncheck individual steps → execute step-by-step with `abort_on_failure` control.
+
+### Manual Execute Mode & Safety Guards
+- Run ad-hoc local commands with configurable timeouts (default `120s`, max `600s`) and output truncation (`512 KB`).
+- **Dry-Run Safety Check:** Every command is validated against built-in destructive-command regex guards (`rm -rf /`, `mkfs.*`, `dd of=/dev/`, fork bombs, `shutdown`/`reboot`, raw disk writes) before execution.
+
+### History Mode
+- View past command runs, exit codes, stdout/stderr, durations, and clear execution history.
+
+---
+
+## 12. Offensive Exploitation Modules (Tier 1–3)
+
+Dedicated UI views across **Scanner** and **Workbench** backed by 12 Rust modules:
+
+- **Tier 1:**
+  - **Exploit Engine (`Scanner > Exploit Engine`):** Automated SQLi, XSS, and SSTI exploitation & payload synthesis.
+  - **Payload Generator (`Workbench > Payload Gen`):** Reverse shells, bind shells, web shells, and encoded one-liners across platforms.
+  - **JWT Attack Suite (`Workbench > JWT Attack`):** Brute-force secret cracking, algorithm confusion (`RS256 → HS256`), `alg:none` variants, and header injection.
+  - **Frida Bridge:** Live process attach, script injection, and instrumentation hooks.
+- **Tier 2:**
+  - **Protocol Fuzzer (`Scanner > Protocol Fuzzer`):** Grammar & mutation fuzzing plans for HTTP, WebSockets, GraphQL, and gRPC.
+  - **Deserialization Exploits (`Scanner > Deserialization`):** Gadget-chain payload generators for Java, Python, PHP, .NET, Ruby, and Node.js.
+  - **Cloud Scanner (`Workbench > Cloud Scanner`):** AWS, GCP, Azure, and Kubernetes misconfiguration & container-escape auditing.
+  - **Post-Exploitation (`Workbench > Post-Exploit`):** Structured Linux/Windows/macOS privesc, lateral movement, persistence, credential, and exfil checklists.
+- **Tier 3:**
+  - **AD Attacks (`Workbench > AD Attacks`):** Kerberoasting, AS-REP roasting, Pass-the-Hash, Golden/Silver tickets, DCSync, and BloodHound attack paths.
+  - **Network (`Workbench > Network`):** ARP/DNS/LLMNR/SMB relay, MITM, WiFi, and VLAN hopping playbooks.
+  - **Evasion (`Workbench > Evasion`):** AMSI/EDR/AV/WAF bypass techniques, LOLBins catalog, and obfuscation helpers.
+  - **Social Engineering (`Workbench > Social Eng`):** Authorized phishing/vishing templates, email spoofing checks (SPF/DKIM/DMARC), and campaign planning.
+
+---
+
+## 13. Whitebox Security Review (SAST, Audit Workflow, Triage, Coverage & Reports)
+
+### SAST Engine (`Scanner > SAST Engine`)
+- Scans source code across **9 languages** using **100+ OWASP Top 10-aligned patterns** (injection, auth/crypto flaws, SSRF, path traversal, deserialization, hardcoded secrets).
+- Click **Save Findings to Project** to persist SAST hits directly into the active `.viper` project database.
+
+### Structured Audit Workflow (`Workbench > Audit & Triage`)
+- Guides manual and AI-assisted security reviews through a deterministic 5-phase pipeline: **`recon → routing → scenario → review → triage`**.
+
+### Finding Triage (`Scanner > Finding Triage`)
+- Click **Load Project Findings** to pull live project findings into the triage engine:
+  - Evidence quality scoring & exploitability grading
+  - Automated false-positive heuristics & severity validation
+  - Finding deduplication
+  - **7-framework compliance mapping** (OWASP Top 10, PCI-DSS, NIST, SOC 2, ISO 27001, HIPAA, CIS)
+
+### Coverage Tracker (`Scanner > Coverage Tracker`)
+- Visualizes attack-surface coverage heatmaps, supports checkpoint/resume for long audits, tracks compliance evidence, and computes run metrics.
+
+### Pentest Report Generator (`Reports > Report Generator`)
+- Generates polished, client-ready pentest deliverables directly from project findings:
+  - **Dark-theme self-contained HTML** (with clean print/PDF stylesheets, executive summary, severity breakdown charts, finding cards, compliance tables, and remediation roadmap)
+  - **Markdown** and **CSV** exports with live in-app preview.
+
+---
+
+## 14. Autonomous 49-Tool AI Agent, Platform Ops & MCP Server (`viper mcp`)
+
+### Autonomous AI Agent (`Automation > AI Agent`)
+Viper's planner/worker `AgentEngine` supports goal decomposition, persistent cross-wake TodoLists, cross-worker trace search, non-mutating Side-Question assistance, outbound MCP tool discovery, and **49 native Viper worker tools**:
+- **Web Scanning & Protocols (25):** `passive_scan`, `active_scan`, `crawl`, `content_discover`, `intruder_attack`, `cors_scan`, `smuggling_detect`, `param_mine`, `autorize_test`, `jwt_analyze`, `decode_encode`, `compare_http`, `dom_analyze`, `fingerprint_tech`, `exploit_payloads`, `evasion`, `strike_fuzz`, `turbo_attack`, `ws_scan`, `sast_scan`, `graphql_introspect`, `sequencer_analyze`, `protocol_fuzz_plan`, `collab_payloads`, `repeater_send`
+- **Multi-Domain & Offensive (8):** `ad_attack`, `cloud_scan`, `network_attack`, `social_engineering`, `post_exploit`, `deser_exploit`, `frida_hook`, `mobile_test`
+- **Nuclei, Compliance & Reporting (6):** `nuclei_scan`, `poc_generate`, `compliance_check`, `cicd_integrate`, `report_generate`, `finding_triage`
+- **Advanced Protocols & Browsers (6):** `grpc_tools`, `http2_tools`, `bcheck_run`, `browser_crawl`, `login_detect`, `payload_search`
+- **Command Execution (4):** `execute_command`, `execute_plan`, `check_tools`, `execution_history`
+
+### Live Agent Bridge (ACP) & AI Brain (`Automation > Live Agent (ACP)` & `AI Brain`)
+- Supports **BYOK** (OpenAI, Anthropic, Gemini, OpenRouter), **Google Vertex AI (`gcloud` auth)**, local **Ollama** & **`llama.cpp`**, and signed-in CLI providers (**`agy`, `claude`, `codex`, `gemini`**).
+- Stream live agent sessions, switch models, and approve/deny tool permissions in real time.
+
+### Platform Ops (`Automation > Platform Ops`)
+- **LLM Failover Pool:** Configure primary + fallback LLM providers with automatic failover.
+- **SHA-256 Evidence Vault:** Content-addressed evidence storage with cryptographic integrity verification.
+- **Redacted Alerts & Guard Rules:** Webhook/alert dispatch with automatic secret redaction, plus policy guard rules blocking unsafe agent actions.
+- **Retests, Outbound MCP & ASM Sync:** Track finding retests, discover/call external MCP servers, and enrich/import external ASM assets.
+
+### Viper MCP Server (`viper mcp`)
+Expose **34 Viper tools** over JSON-RPC 2.0 stdio to Claude Code, Cursor, Codex, Gemini CLI, or Antigravity:
+
+```json
+{
+  "mcpServers": {
+    "viper": {
+      "command": "viper",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+- **Analyzers & Scanners:** `viper_sast_scan`, `viper_triage_findings`, `viper_coverage_report`, `viper_generate_report`, `viper_audit_workflow`, `viper_passive_scan`, `viper_jwt_analyze`, `viper_graphql_introspect`, `viper_infra_scan`, `viper_db_audit`, `viper_compliance_gap`, formal verification (`Halmos`/`Certora`/`Kontrol`), and more.
+- **Project DB Write-Back Tools:** `viper_save_finding`, `viper_save_asset`, `viper_store_evidence` (persists AI-triaged findings, assets, and SHA-256 evidence straight into your `.viper` project database).
+
+---
+
+## 15. Viper DOM Invader Browser Extension
+
+A standalone **Manifest V3** Chromium extension for real-time client-side vulnerability hunting:
+- **Source/Sink Tracking:** Hooks dangerous DOM sinks (`innerHTML`, `eval`, `document.write`, `location`, etc.) and traces attacker-controlled sources (URL params, hash, `localStorage`, `window.name`).
+- **Prototype Pollution Scanner:** Automatically detects client-side prototype pollution gadgets.
+- **`postMessage` Interception:** Logs, edits, and replays cross-origin `postMessage` handlers.
+- **CSP Evaluator:** Flags weak Content Security Policy directives on the active page.
+
+**Install in Chromium / Chrome / Brave:**
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. Download & unzip `dom-invader-extension-hardened.zip` from the [Releases](https://github.com/luckysitara/viper-releases/releases/latest) page, click **Load unpacked**, and select the extracted folder.
+
+---
+
 ## CLI Reference
 
 ### Proxy
@@ -1091,6 +1262,18 @@ viper ca
 
 # Export to file
 viper ca --out ./viper-ca.pem
+```
+
+---
+
+
+
+### `viper mcp`
+
+Start the Viper Model Context Protocol (MCP) JSON-RPC 2.0 stdio server exposing 34 security analysis, SAST, triage, reporting, and project write-back tools to external AI coding agents.
+
+```bash
+viper mcp
 ```
 
 ---
@@ -1189,48 +1372,3 @@ viper ca --out ./viper-ca.pem
 5. Click **Generate**.
 6. Copy the generated YAML and add it to your repository's CI configuration.
 7. The pipeline will automatically scan on each push/PR.
-
-
----
-
-## What's New in v0.2.0
-
-### Multi-Domain Security Suite (`Domains` Workspace)
-- **Assets Inventory:** Unified cross-domain asset registry across Web, API, Mobile, Binary, Infrastructure, Database, and Web3 targets.
-- **API Audit:** Automated OWASP API Top 10 specification and live probe auditing.
-- **Mobile Security (APK/IPA):** Pure-Rust Binary AXML manifest decoding, debug/SHA-1 certificate detection, certificate pinning & WebView checks, DEX class/string extraction, and ready-to-run ADB/Frida scripts.
-- **Binary & Firmware Hardening:** ELF/PE/Mach-O security header checks (`FORTIFY_SOURCE`, RPATH/RUNPATH, symbols/PDB leaks), ROP gadget discovery, secret scanning, and firmware signatures (U-Boot/OpenWrt/BusyBox/SquashFS).
-- **Infrastructure & Database Auditors:** Network port/banner scanning and database wire-protocol security auditing.
-- **Enterprise Web3 Protocol Suite:** Solidity/Solana/Move static analysis, DeFi flash-loan & rug-pull detectors, calldata decoder, 6-pillar protocol risk & blast-radius scoring, live Halmos/Certora/Kontrol formal verification runner, and Module H defensive resilience & STRIDE threat modeling (including Local Sandbox Auto Sweep).
-
-### Offensive Exploitation Modules (Tier 1–3)
-- **Tier 1:** Live Frida Bridge, Payload Generator (reverse/bind/web shells), SQLi/XSS/SSTI Exploit Engines, JWT Attack Suite.
-- **Tier 2:** Protocol Fuzzer (HTTP/WebSocket/GraphQL/gRPC), Deserialization Exploits (Java/Python/PHP/.NET/Ruby/Node), Cloud Misconfig Scanner (AWS/GCP/Azure/K8s), Post-Exploitation Framework.
-- **Tier 3:** Active Directory Attacks, Network Attack Toolkit, Evasion Engine (AMSI/EDR/AV/WAF & LOLBins), Social Engineering Toolkit.
-
-### Whitebox Security Review & Reporting
-- **SAST Engine (`Scanner > SAST Engine`):** 100+ OWASP-aligned patterns across 9 languages with one-click Save Findings to Project.
-- **Structured Audit Workflow (`Workbench > Audit Workflow`):** Multi-phase `recon -> routing -> scenario -> review -> triage` pipeline.
-- **Finding Triage (`Scanner > Finding Triage`):** Evidence quality & exploitability scoring, false-positive detection, deduplication, and 7-framework compliance mapping.
-- **Coverage Tracker (`Scanner > Coverage Tracker`):** Attack-surface heatmaps, checkpoint/resume, and run metrics.
-- **Report Generator (`Reports > Report Generator`):** Self-contained printable dark-theme HTML, Markdown, and CSV pentest reports with executive summaries and compliance mapping.
-
-### Viper MCP Server (`viper mcp`) & Platform Ops
-Connect Viper's **34 security tools** directly to Claude Code, Cursor, Codex, Gemini CLI, or Antigravity via stdio MCP:
-
-```json
-{
-  "mcpServers": {
-    "viper": {
-      "command": "viper",
-      "args": ["mcp"]
-    }
-  }
-}
-```
-
-- **Included MCP capabilities:** SAST scanning, finding triage, coverage & report generation, passive/active/JWT/GraphQL/infra/DB/compliance analyzers, formal verification, plus project DB write-back (`viper_save_finding`, `viper_save_asset`, `viper_store_evidence`).
-- **Platform Ops (`Automation > Platform Ops`):** Multi-provider LLM failover pool, SHA-256 content-addressed Evidence Vault, redacted alert notifications, retest tracking, outbound MCP discovery, and Live Agent Bridge.
-
-### Viper DOM Invader Browser Extension
-Unzip `dom-invader-extension-hardened.zip` from the release page and load it unpacked in Chromium (`chrome://extensions` → Developer mode → Load unpacked) for live source/sink tracking, prototype pollution detection, `postMessage` interception, and CSP analysis.

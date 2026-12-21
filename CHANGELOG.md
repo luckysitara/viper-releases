@@ -1,5 +1,9 @@
 # Changelog
 
+## Upcoming (`v0.2.1`)
+- **Attack Planner & Command Execution Engine (`Workbench > Attack Planner`):** Added unified 6-category / 42-module Attack Catalog (AD, Network, Cloud, Post-Exploit, Social Engineering, Evasion) with local CLI tool detection, selective step-by-step execution, execution history, timeouts, and destructive-command safety guards.
+- **49-Tool Autonomous AI Agent:** Expanded `AgentEngine` workers with 49 native Viper tools across web scanning, fuzzing, protocols, AD/Cloud/Network/Mobile/Frida, Nuclei, SAST, compliance, reporting, and guarded command execution.
+
 ## v0.2.0
 - **Multi-Domain Security Suite:** Added Domains workspace with OWASP API Top 10 auditor, Mobile APK/IPA + Binary AXML + ADB/Frida analyzer, Binary/Firmware hardening analyzer (ELF/PE/Mach-O), Infrastructure scanner, and Database wire-protocol auditor.
 - **Enterprise Web3 Protocol Suite:** Added 6-pillar protocol auditor, DeFi rug-pull & flash-loan detectors, live Halmos/Certora/Kontrol formal verification runner, and Module H resilience & STRIDE threat modeling with Local Sandbox Auto Sweep.
@@ -7,4 +11,4 @@
 - **Whitebox Security Review & Reporting:** Added 9-language SAST Engine, structured Audit Workflow, Finding Triage, Coverage Tracker, and HTML/Markdown/CSV Pentest Report Generator.
 - **AI Brain, Platform Ops & MCP (`viper mcp`):** Added 34-tool JSON-RPC 2.0 MCP server, outbound MCP discovery for `AgentEngine`, multi-provider LLM failover pool, SHA-256 Evidence Vault, redacted alerts, and Live Agent Bridge.
 - **Viper DOM Invader:** Added Manifest V3 browser extension for client-side DOM XSS, prototype pollution, `postMessage`, and CSP analysis.
-- **UX & Security Hardening:** Added Topbar Scope popover, Project Switcher modal, `Ctrl+Shift+F` Global Search, History color highlights & inline notes, workspace lazy-loading, and hardened release builds.
+- **UX & Security Hardening:** Added Topbar Scope popover, Project Switcher modal, `Ctrl+Shift+F` Global Search, History color highlights & inline notes, workspace lazy-loading, and hardened Linux release builds.
