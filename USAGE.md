@@ -33,11 +33,11 @@ Complete reference for every feature in the Viper security testing platform. Cov
 
 ### Install & Launch (Linux — Ubuntu 24.04+, Kali Linux, Parrot OS)
 
-Download `viper_0.2.0_amd64.deb` from the [Releases](https://github.com/luckysitara/viper-releases/releases/latest) page:
+Download `viper_0.2.1_amd64.deb` from the [Releases](https://github.com/luckysitara/viper-releases/releases/latest) page:
 
 ```bash
 sudo apt update
-sudo apt install ./viper_0.2.0_amd64.deb
+sudo apt install ./viper_0.2.1_amd64.deb
 ```
 
 Launch the desktop app or CLI:

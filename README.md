@@ -10,7 +10,7 @@
 ## Quick Install (Linux — Ubuntu 24.04+, Kali Linux, Parrot OS)
 
 ### 1. Desktop App + CLI (`.deb` Package — Recommended)
-Download `viper_0.2.0_amd64.deb` and `SHA256SUMS.txt` from the [latest release](https://github.com/luckysitara/viper-releases/releases/latest):
+Download `viper_0.2.1_amd64.deb` and `SHA256SUMS.txt` from the [latest release](https://github.com/luckysitara/viper-releases/releases/latest):
 
 ```bash
 # Verify SHA-256 integrity
@@ -18,7 +18,7 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 
 # Install Desktop App + CLI together (auto-resolves dependencies)
 sudo apt update
-sudo apt install ./viper_0.2.0_amd64.deb
+sudo apt install ./viper_0.2.1_amd64.deb
 ```
 
 Launch Viper:

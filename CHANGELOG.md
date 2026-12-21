@@ -1,6 +1,6 @@
 # Changelog
 
-## Upcoming (`v0.2.1`)
+## v0.2.1
 - **Attack Planner & Command Execution Engine (`Workbench > Attack Planner`):** Added unified 6-category / 42-module Attack Catalog (AD, Network, Cloud, Post-Exploit, Social Engineering, Evasion) with local CLI tool detection, selective step-by-step execution, execution history, timeouts, and destructive-command safety guards.
 - **49-Tool Autonomous AI Agent:** Expanded `AgentEngine` workers with 49 native Viper tools across web scanning, fuzzing, protocols, AD/Cloud/Network/Mobile/Frida, Nuclei, SAST, compliance, reporting, and guarded command execution.
 
