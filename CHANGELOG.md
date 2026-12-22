@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.2
+- **Dark-Mode Linux Dropdown Fix:** Fixed WebKit2GTK rendering native `<select>` dropdowns as white with unreadable text across all workspaces.
+- **Persistent Live Agent & AI Brain History:** Added collapsible Saved Sessions sidebar (auto-saving up to 50 Live Agent chats across restarts with search, Markdown export, and `Resume Context`) plus persistent AI Brain run history (last 30 runs).
+- **Improved AI/MCP Compatibility:** Expanded Claude Code Live Agent `auto_approve_tools` allowlist, normalized LF→CRLF raw HTTP in `viper_passive_scan`, and added forgiving serde defaults for `ReconItem` and `ReportConfig`.
+- **Faster Workspace Switching:** Tuned BLA frontend protection to `balanced` intensity (`4.7×–7×` smaller compressed workspace chunks) for snappier first-click workspace loading.
+
 ## v0.2.1
 - **Attack Planner & Command Execution Engine (`Workbench > Attack Planner`):** Added unified 6-category / 42-module Attack Catalog (AD, Network, Cloud, Post-Exploit, Social Engineering, Evasion) with local CLI tool detection, selective step-by-step execution, execution history, timeouts, and destructive-command safety guards.
 - **49-Tool Autonomous AI Agent:** Expanded `AgentEngine` workers with 49 native Viper tools across web scanning, fuzzing, protocols, AD/Cloud/Network/Mobile/Frida, Nuclei, SAST, compliance, reporting, and guarded command execution.
