@@ -3,7 +3,7 @@
 **Rust-native multi-domain offensive security, intercepting HTTP/S proxy, whitebox SAST/triage, Web3 protocol auditing, Attack Planner, and AI/MCP security testing platform — single-binary desktop app + CLI with zero JVM dependency.**
 
 > This repository hosts **official hardened & signed releases**, checksums, and usage documentation for Viper.
-> Latest release: [**Viper v0.2.2**](https://github.com/luckysitara/viper-releases/releases/latest)
+> Latest release: [**Viper v0.2.3**](https://github.com/luckysitara/viper-releases/releases/latest)
 
 ---
 
@@ -37,11 +37,11 @@ Includes both the desktop GUI (`viper-app`), the CLI + 34-tool MCP server (`vipe
 
 ```bash
 # 1. Download the latest .deb installer
-wget https://github.com/luckysitara/viper-releases/releases/download/v0.2.2/viper_0.2.2_amd64.deb
+wget https://github.com/luckysitara/viper-releases/releases/download/v0.2.3/viper_0.2.3_amd64.deb
 
 # 2. Install (apt automatically installs WebKit2GTK / GTK3 / OpenSSL dependencies)
 sudo apt update
-sudo apt install ./viper_0.2.2_amd64.deb
+sudo apt install ./viper_0.2.3_amd64.deb
 ```
 
 Launch Viper from your Applications menu or terminal:
@@ -53,7 +53,7 @@ viper mcp       # Start 34-tool MCP server (stdio)
 
 ### Option B: Standalone CLI Binary Only (Headless / Servers / CI)
 ```bash
-wget https://github.com/luckysitara/viper-releases/releases/download/v0.2.2/viper
+wget https://github.com/luckysitara/viper-releases/releases/download/v0.2.3/viper
 chmod +x viper
 sudo mv viper /usr/local/bin/viper
 viper --version
@@ -61,7 +61,7 @@ viper --version
 
 ### Option C: Standalone Desktop Binary (No `.deb` Install)
 ```bash
-wget https://github.com/luckysitara/viper-releases/releases/download/v0.2.2/viper-app
+wget https://github.com/luckysitara/viper-releases/releases/download/v0.2.3/viper-app
 chmod +x viper-app
 ./viper-app
 ```
@@ -74,7 +74,7 @@ Every release artifact is signed with Viper's official **Ed25519 GPG key** (`CBC
 
 ```bash
 # 1. Download the signing key, checksums, signature, and installer
-wget https://github.com/luckysitara/viper-releases/releases/download/v0.2.2/{VIPER-RELEASE-SIGNING-KEY.asc,SHA256SUMS.txt,SHA256SUMS.txt.asc,viper_0.2.2_amd64.deb}
+wget https://github.com/luckysitara/viper-releases/releases/download/v0.2.3/{VIPER-RELEASE-SIGNING-KEY.asc,SHA256SUMS.txt,SHA256SUMS.txt.asc,viper_0.2.3_amd64.deb}
 
 # 2. Import the public key (only needed once)
 gpg --import VIPER-RELEASE-SIGNING-KEY.asc
@@ -93,7 +93,7 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 Viper ships a standalone **Manifest V3** Chromium extension for live client-side DOM XSS, prototype pollution, `postMessage`, and CSP analysis:
 
 ```bash
-wget https://github.com/luckysitara/viper-releases/releases/download/v0.2.2/dom-invader-extension-hardened.zip
+wget https://github.com/luckysitara/viper-releases/releases/download/v0.2.3/dom-invader-extension-hardened.zip
 unzip dom-invader-extension-hardened.zip -d ~/viper-dom-invader
 ```
 

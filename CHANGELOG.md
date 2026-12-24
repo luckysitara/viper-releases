@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.3
+- **Unified Single-Screen Viper AI (`Automation > Viper AI`):** Merged Live Agent (ACP/Stream-JSON), Autonomous AI Agent, and AI Brain Quick Tools into one unified workspace with a single provider picker (Live CLI Agents, Cloud BYOK APIs, Local Servers), collapsible Sessions sidebar, integrated `/analyze`, `/payloads`, `/plan`, `/triage`, and `/auto` composer drawers, structured inline result cards (with Copy & Send to Intruder), and unified provider/model/key pass-through into Autonomous missions.
+- **Persistent Proxy Intercept Layout:** Kept the Intercept queue, Intercept On/Off toggle, Forward/Drop toolbar, and HTTP editor permanently mounted when no requests are held or after forwarding the last request, eliminating screen flashes and layout jumps.
+- **Typography, UI Scaling & Full-Width Settings:** Bundled Plus Jakarta Sans & Source Serif 4 fonts with configurable UI scale (`85%–150%`), base font size, `Ctrl+=`/`Ctrl+-`/`Ctrl+0` shortcuts, live status-bar zoom control, and full-width Settings panels.
+- **Cleaner Topbar & Domains Workspace:** Converted Command Palette (`Ctrl+K`) into a compact topbar icon alongside `Find`, and decluttered the Domains Asset Inventory with collapsible Engagement Packs & Add Asset drawers and a single filter/search bar.
+- **Hardened Release (BLA + Native Anti-RE):** BLA `balanced` Counter-REA shielding on UI chunks and DOM Invader extension, BLA native Rust tarpits & enclave chaff, XOR-masked Linux anti-debug guard, fat LTO, stripped ELF sections, zero local path leaks, 30-day preview TTL, and Ed25519 GPG signing.
+
 ## v0.2.2
 - **Dark-Mode Linux Dropdown Fix:** Fixed WebKit2GTK rendering native `<select>` dropdowns as white with unreadable text across all workspaces.
 - **Persistent Live Agent & AI Brain History:** Added collapsible Saved Sessions sidebar (auto-saving up to 50 Live Agent chats across restarts with search, Markdown export, and `Resume Context`) plus persistent AI Brain run history (last 30 runs).
