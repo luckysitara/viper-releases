@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.4
+- **Native Two-Window Viper Splash Screen:** Borderless centered dark splash window (`splash.html` with inline double-pulsing Viper emblem) appears immediately at startup while the main workspace hydrates cleanly in the background — eliminating Linux GTK white-window flashes.
+- **Built-In Desktop Documentation Viewer (`F1`):** Offline searchable Usage Guide accessible from the Topbar Book icon, `F1`, or Command Palette (`Ctrl+K`), featuring a collapsible Table of Contents sidebar, full-text search, styled tables/callouts, and one-click Copy on all code blocks.
+- **CLI Documentation & Native Unix Man Page (`viper docs`, `viper man`, `man viper`):** Embedded the full `USAGE.md` directly inside `viper` with ANSI terminal rendering, automatic pager support, `--list`, `<topic>` filtering, `--search`, `--raw`, and `--man` roff generation — plus `/usr/share/man/man1/viper.1.gz` installed automatically by the `.deb` package.
+- **Hybrid Startup Project & Session Picker (Burp + Caido Style):** Spacious 2-column Startup Project Picker with **Resume Last Project**, **Temporary Session** (auto-cleaned scratch DB), **New / Existing `.viper` file** (by name or custom path), **Recent & Saved Projects**, a **"Automatically reopen my last project on startup"** toggle, prominent Topbar Project Pill for instant hot-switching, and live `Settings > Project` management.
+
 ## v0.2.3
 - **New Viper Launcher Icon & Startup Splash Screen:** Redesigned the Viper desktop emblem across Tauri window icons, multi-size Linux hicolor/pixmaps icons (`32×32`–`512×512`) with `StartupWMClass` & `postinst` icon cache refresh, sidebar logo, and a zero-flash dark startup splash screen.
 - **Unified Single-Screen Viper AI (`Automation > Viper AI`):** Merged Live Agent (ACP/Stream-JSON), Autonomous AI Agent, and AI Brain Quick Tools into one workspace with a single provider picker (Live CLI Agents, Cloud BYOK APIs, Local Servers), collapsible Sessions sidebar, integrated `/analyze`, `/payloads`, `/plan`, `/triage`, and `/auto` composer drawers, structured inline result cards (with Copy & Send to Intruder), and unified provider/model/key pass-through into Autonomous missions.

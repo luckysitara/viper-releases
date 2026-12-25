@@ -675,43 +675,31 @@ Analyze client-side JavaScript for DOM XSS vulnerabilities.
 
 ## 7. Automation
 
-Automated testing workflows and integrations.
+Automated testing workflows, unified AI copilot, and integrations.
 
-### AI Agent
+### Viper AI (Unified Live Chat, Autonomous Agent & Security Tools)
 
-Autonomous security testing powered by AI with a planner/worker architecture.
+All AI capabilities live in one unified single-screen workspace under **Automation > Viper AI** — combining streaming local CLI agents, Cloud BYOK APIs, local LLM servers, structured security tools, and autonomous multi-round pentest missions in one thread with persistent saved sessions.
 
-**How to use:**
-1. Enter a **Goal** (e.g., "Find SQL injection vulnerabilities").
-2. Enter the **Target URL**.
-3. Add a **Description** of the target application.
-4. Set **Max Rounds** (default: 50) and **Max Workers** (default: 3).
-5. Add **Constraints** (e.g., "Do not test logout endpoints") as chips.
-6. Click **Create Agent**, then **Run Autonomous**.
+**Unified Provider Selector (top toolbar):**
+- **Live Agents (Streaming + MCP):** Antigravity (`agy`), Claude Code (`claude`), Gemini CLI (`gemini`), OpenAI Codex CLI (`codex`), and Ollama CLI (`ollama`). Click **Connect** (or just send a message to auto-connect) to stream live reasoning traces, tool-call cards, HITL permission prompts, and bidirectional access to Viper's 34 MCP security tools.
+- **Cloud APIs (BYOK):** OpenAI / Compatible, Anthropic Claude, Google Vertex AI, and Google Gemini API. Open the **Options** (`Sliders`) toggle in the toolbar to configure Endpoint, API Key (kept in memory only), and click **Test**.
+- **Local Servers:** Ollama HTTP (`http://127.0.0.1:11434`) and llama.cpp Server (`http://127.0.0.1:8089`).
 
-**During execution:**
-- View the **Status** pane (JSON) showing agent state.
-- Monitor the **Activity Log** for step-by-step actions.
-- Use the **Agent Chat** to interact with the agent in real time (e.g., redirect its focus, ask questions).
-- **Pause/Resume** the agent at any time.
+**Integrated Composer Actions & Slash Commands:**
+Click an action chip above the prompt box (or type the slash command) to open its inline drawer and render structured results directly in your conversation thread:
 
-### AI Brain
+| Action / Slash Command | Purpose |
+|------------------------|---------|
+| **Analyze** (`/analyze`) | Structured vulnerability analysis (severity, CWE, CVSS, root cause, PoC steps, remediation) from a Proxy flow or raw HTTP exchange |
+| **Payloads** (`/payloads`) | Generate targeted payloads for 11 vulnerability classes with one-click **Copy** and **Send to Intruder** |
+| **Attack Plan** (`/plan`) | Import discovered endpoints from Proxy History and generate a prioritized testing plan |
+| **Triage** (`/triage`) | Import Scanner findings JSON to deduplicate, prioritize, and assess exploitability |
+| **Autonomous** (`/auto`) | Launch a multi-round Planner/Worker autonomous mission (Goal, Target URL, Max Rounds, Workers, Constraints) using your selected UI provider, with live **Run / Pause / Resume**, Activity log, and inline **Steer** chat |
 
-LLM-powered request analysis and attack suggestions.
-
-**Setup:**
-1. Select a **Provider**: OpenAI, Anthropic, or Local (llama.cpp).
-2. Enter the **Model name**.
-3. Enter your **API key**.
-
-**Four modes:**
-
-| Mode | Input | Output |
-|------|-------|--------|
-| **Ask** | Free-form prompt | AI response |
-| **Analyze** | HTTP request + response + context | Vulnerability analysis |
-| **Suggest** | Target URL + endpoints + technologies | Attack strategy suggestions |
-| **Triage** | Findings JSON | Prioritized and exploitability assessment |
+**Saved Sessions Sidebar:**
+- Auto-saves up to 50 conversations locally across restarts with instant search filtering, Markdown export, and **Resume Context**.
+- Click the sidebar icon in the top-right corner of the **Sessions** header to collapse or expand the sidebar at any time.
 
 ### BCheck Scripts
 
@@ -1276,17 +1264,45 @@ Start the Viper Model Context Protocol (MCP) JSON-RPC 2.0 stdio server exposing 
 viper mcp
 ```
 
+### `viper docs` / `viper man` (Built-In CLI Documentation & Man Page)
+
+Browse or search the full embedded Viper Usage Guide directly from the terminal (works 100% offline):
+
+```bash
+# Open the full formatted Usage Guide in your terminal pager
+viper docs
+viper man
+
+# List all documentation sections and topics
+viper docs --list
+
+# Jump straight to a specific topic (proxy, mcp, web3, ai, scan, shortcuts, etc.)
+viper docs proxy
+viper docs mcp
+viper man shortcuts
+
+# Search across all sections for a keyword
+viper docs --search smuggling
+
+# Render as a Unix man page (or run `man viper` after installing the .deb package)
+viper docs --man | man -l -
+man viper
+```
+
 ---
 
 ## Keyboard Shortcuts
 
 | Shortcut | Action |
 |----------|--------|
+| `F1` | Open built-in Documentation Viewer |
 | `Ctrl+K` / `Cmd+K` | Open Command Palette |
+| `Ctrl+Shift+F` | Global search across captured traffic |
 | `Ctrl+1` through `Ctrl+9` | Switch to workspace 1-9 |
 | `Ctrl+Shift+I` | Toggle intercept on/off |
 | `Ctrl+Enter` | Forward intercepted request |
-| `Esc` | Close Command Palette / dialogs |
+| `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Increase / decrease / reset UI scale |
+| `Esc` | Close Command Palette / Docs / dialogs |
 | Arrow Keys | Navigate Command Palette results |
 | `Enter` | Select Command Palette result |
 
